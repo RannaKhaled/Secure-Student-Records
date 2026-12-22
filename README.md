@@ -38,7 +38,14 @@ Copying secret grades is blocked and logged:
 
 You need Windows, the .NET 10 SDK, SQL Server 2022 (Express is enough) and `sqlcmd`.
 
-1. Create the database, using your own server name:
+1. Clone the repository:
+
+   ```powershell
+   git clone https://github.com/RannaKhaled/Secure-Student-Records.git
+   cd Secure-Student-Records
+   ```
+
+2. Create the database, using your own server name:
 
    ```powershell
    powershell -ExecutionPolicy Bypass -File setup.ps1 -Server ".\SQLEXPRESS"
@@ -46,7 +53,7 @@ You need Windows, the .NET 10 SDK, SQL Server 2022 (Express is enough) and `sqlc
 
    The script generates new random passwords for the encryption certificates each time, so none are stored in this repository. It stops if a database named `SRMS` already exists. Add `-Recreate` to delete that database and create it again.
 
-2. Start the app:
+3. Start the app:
 
    ```powershell
    dotnet run --project SRMS.App
